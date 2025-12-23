@@ -1,0 +1,122 @@
+<UserControl x:Class="WeighingSystem.Views.ProductView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:WeighingSystem.ViewModels"
+             mc:Ignorable="d"
+             d:DesignHeight="768" d:DesignWidth="1024">
+    <UserControl.DataContext>
+        <vm:ProductViewModel/>
+    </UserControl.DataContext>
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 产品管理部分 -->
+        <GroupBox Header="产品管理" Grid.Row="0" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- 按钮区域 -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button Content="新建产品" Command="{Binding AddProductCommand}" 
+                            Width="100" Height="32" Margin="0,0,10,0"/>
+                    <Button Content="编辑产品" Command="{Binding EditProductCommand}" 
+                            Width="100" Height="32" Margin="0,0,10,0"/>
+                    <Button Content="删除产品" Command="{Binding DeleteProductCommand}" 
+                            Width="100" Height="32"/>
+                </StackPanel>
+                
+                <!-- 产品表格 -->
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Products}" 
+                         SelectedItem="{Binding SelectedProduct}" 
+                         AutoGenerateColumns="False"
+                         HeadersVisibility="Column"
+                         SelectionMode="Single"
+                         CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="序号" Binding="{Binding Id}" Width="60" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="产品编号" Binding="{Binding ProductNumber}" Width="*"/>
+                        <DataGridTextColumn Header="产品名称" Binding="{Binding ProductName}" Width="*"/>
+                        <DataGridTextColumn Header="重量范围" Width="*" IsReadOnly="True">
+                            <DataGridTextColumn.Binding>
+                                <MultiBinding StringFormat="{}{0:F2} - {1:F2}">
+                                    <Binding Path="WeightMin"/>
+                                    <Binding Path="WeightMax"/>
+                                </MultiBinding>
+                            </DataGridTextColumn.Binding>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- 分页条（产品） -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                    <TextBlock Text="{Binding ProductTotalCount, StringFormat=共 {0} 条}" VerticalAlignment="Center" Foreground="Gray" Margin="0,0,12,0"/>
+                    <Button Content="首页" Command="{Binding ProductFirstPageCommand}" Margin="0,0,6,0" MinWidth="54" Height="28"/>
+                    <Button Content="上一页" Command="{Binding ProductPrevPageCommand}" Margin="0,0,6,0" MinWidth="64" Height="28"/>
+                    <TextBlock Text="{Binding ProductCurrentPage}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <TextBlock Text="/" VerticalAlignment="Center" Margin="4,0"/>
+                    <TextBlock Text="{Binding ProductTotalPages}" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0"/>
+                    <Button Content="下一页" Command="{Binding ProductNextPageCommand}" Margin="0,0,6,0" MinWidth="64" Height="28"/>
+                    <Button Content="末页" Command="{Binding ProductLastPageCommand}" MinWidth="54" Height="28"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+        
+        <!-- 客户管理部分 -->
+        <GroupBox Header="客户管理" Grid.Row="2" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- 按钮区域 -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button Content="新建客户" Command="{Binding AddCustomerCommand}" 
+                            Width="100" Height="32" Margin="0,0,10,0"/>
+                    <Button Content="编辑客户" Command="{Binding EditCustomerCommand}" 
+                            Width="100" Height="32" Margin="0,0,10,0"/>
+                    <Button Content="删除客户" Command="{Binding DeleteCustomerCommand}" 
+                            Width="100" Height="32"/>
+                </StackPanel>
+                
+                <!-- 客户表格 -->
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Customers}" 
+                         SelectedItem="{Binding SelectedCustomer}" 
+                         AutoGenerateColumns="False"
+                         HeadersVisibility="Column"
+                         SelectionMode="Single"
+                         CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="序号" Binding="{Binding Id}" Width="60" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="客户名称" Binding="{Binding CustomerName}" Width="*"/>
+                        <DataGridTextColumn Header="产地" Binding="{Binding Origin}" Width="*"/>
+                        <DataGridTextColumn Header="公司" Binding="{Binding Company}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- 分页条（客户） -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                    <TextBlock Text="{Binding CustomerTotalCount, StringFormat=共 {0} 条}" VerticalAlignment="Center" Foreground="Gray" Margin="0,0,12,0"/>
+                    <Button Content="首页" Command="{Binding CustomerFirstPageCommand}" Margin="0,0,6,0" MinWidth="54" Height="28"/>
+                    <Button Content="上一页" Command="{Binding CustomerPrevPageCommand}" Margin="0,0,6,0" MinWidth="64" Height="28"/>
+                    <TextBlock Text="{Binding CustomerCurrentPage}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <TextBlock Text="/" VerticalAlignment="Center" Margin="4,0"/>
+                    <TextBlock Text="{Binding CustomerTotalPages}" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0"/>
+                    <Button Content="下一页" Command="{Binding CustomerNextPageCommand}" Margin="0,0,6,0" MinWidth="64" Height="28"/>
+                    <Button Content="末页" Command="{Binding CustomerLastPageCommand}" MinWidth="54" Height="28"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>
