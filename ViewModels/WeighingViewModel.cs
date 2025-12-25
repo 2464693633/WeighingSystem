@@ -24,10 +24,11 @@ namespace WeighingSystem.ViewModels
         // 基本信息
         private Customer _selectedCustomer;
         private Product _selectedProduct;
-        private string _boxNumber; // 第几箱
+        private int _boxNumberCounter = 1; // 第几箱计数器（自动计数）
+        private string _boxNumber; // 第几箱（显示值）
         private string _totalBoxes; // 总箱数
         private int _quantity; // 数量
-        private string _caseNo; // 箱号
+        private int _baseCaseNo = 0; // 基础箱号（用户输入的原始值）
         private DateTime _weighDate = DateTime.Now;
         private string _remarks;
         private string _orderNumber; // 订单号
@@ -77,6 +78,13 @@ namespace WeighingSystem.ViewModels
                 {
                     if (_isRefreshingData) return;
 
+                    // 切换产品时，重置第几箱计数器为1
+                    _boxNumberCounter = 1;
+                    BoxNumber = "1";
+                    OnPropertyChanged(nameof(BoxNumber));
+                    // 箱号会自动根据基础箱号和当前第几箱重新计算
+                    OnPropertyChanged(nameof(CaseNo));
+
                     // 小称记录：只显示当前选中产品的最近记录；切换产品重置分页并清空刷新
                     SmallCurrentPage = 1;
                     SelectedSmallRecord = null;
@@ -87,8 +95,30 @@ namespace WeighingSystem.ViewModels
 
         public string BoxNumber
         {
-            get => _boxNumber;
-            set => SetProperty(ref _boxNumber, value);
+            get
+            {
+                // 如果当前值为空或无效，返回计数器值
+                if (string.IsNullOrWhiteSpace(_boxNumber))
+                {
+                    return _boxNumberCounter.ToString();
+                }
+                return _boxNumber;
+            }
+            set
+            {
+                // 当用户手动输入时，更新计数器和显示值
+                if (int.TryParse(value, out int parsedValue) && parsedValue > 0)
+                {
+                    _boxNumberCounter = parsedValue;
+                    SetProperty(ref _boxNumber, value);
+                }
+                else if (string.IsNullOrWhiteSpace(value))
+                {
+                    // 如果输入为空，使用计数器值
+                    SetProperty(ref _boxNumber, _boxNumberCounter.ToString());
+                }
+                // 无效输入时，不更新属性，保持原值
+            }
         }
 
         public string TotalBoxes
@@ -105,8 +135,46 @@ namespace WeighingSystem.ViewModels
 
         public string CaseNo
         {
-            get => _caseNo;
-            set => SetProperty(ref _caseNo, value);
+            get
+            {
+                // 自动计算：基础箱号 + 当前第几箱，格式化为四位数
+                int calculatedCaseNo = _baseCaseNo + _boxNumberCounter;
+                return calculatedCaseNo.ToString("D4"); // D4表示四位数，不足前面补0
+            }
+            set
+            {
+                // 当用户手动输入箱号时，尝试解析出基础箱号
+                if (int.TryParse(value, out int inputCaseNo))
+                {
+                    // 从输入的箱号中减去当前第几箱，得到基础箱号
+                    int newBaseCaseNo = inputCaseNo - _boxNumberCounter;
+                    // 确保基础箱号不为负数
+                    if (newBaseCaseNo < 0)
+                    {
+                        newBaseCaseNo = 0;
+                    }
+                    // 更新基础箱号
+                    if (_baseCaseNo != newBaseCaseNo)
+                    {
+                        _baseCaseNo = newBaseCaseNo;
+                        OnPropertyChanged(nameof(CaseNo));
+                    }
+                }
+                else if (string.IsNullOrWhiteSpace(value))
+                {
+                    // 如果输入为空，重置基础箱号为0
+                    if (_baseCaseNo != 0)
+                    {
+                        _baseCaseNo = 0;
+                        OnPropertyChanged(nameof(CaseNo));
+                    }
+                }
+                // 无效输入时，不更新，但需要触发属性通知以恢复显示值
+                else
+                {
+                    OnPropertyChanged(nameof(CaseNo));
+                }
+            }
         }
 
         public DateTime WeighDate
@@ -281,6 +349,10 @@ namespace WeighingSystem.ViewModels
         public ICommand LargePrevPageCommand { get; }
         public ICommand LargeNextPageCommand { get; }
         public ICommand LargeLastPageCommand { get; }
+        
+        // 第几箱调整命令
+        public ICommand IncrementBoxNumberCommand { get; }
+        public ICommand DecrementBoxNumberCommand { get; }
 
         public WeighingViewModel()
         {
@@ -297,6 +369,8 @@ namespace WeighingSystem.ViewModels
             LargeScaleRecords = new ObservableCollection<LargeScaleRecord>();
 
             WeighDate = DateTime.Now;
+            BoxNumber = "1"; // 初始化第几箱为1
+            _baseCaseNo = 0; // 初始化基础箱号为0（箱号会自动计算为0001）
 
             SmallDeleteCommand = new RelayCommand(SmallDelete);
             SmallFirstPageCommand = new RelayCommand(() => SmallCurrentPage = 1);
@@ -310,6 +384,10 @@ namespace WeighingSystem.ViewModels
             LargePrevPageCommand = new RelayCommand(() => LargeCurrentPage = Math.Max(1, LargeCurrentPage - 1));
             LargeNextPageCommand = new RelayCommand(() => LargeCurrentPage = Math.Min(LargeTotalPages, LargeCurrentPage + 1));
             LargeLastPageCommand = new RelayCommand(() => LargeCurrentPage = LargeTotalPages);
+            
+            // 第几箱调整命令
+            IncrementBoxNumberCommand = new RelayCommand(IncrementBoxNumber);
+            DecrementBoxNumberCommand = new RelayCommand(DecrementBoxNumber);
 
             LoadCustomers();
             LoadProducts();
@@ -425,7 +503,7 @@ namespace WeighingSystem.ViewModels
             string savedBoxNumber = BoxNumber;
             string savedTotalBoxes = TotalBoxes;
             int savedQuantity = Quantity;
-            string savedCaseNo = CaseNo;
+            int savedBaseCaseNo = _baseCaseNo; // 保存基础箱号（而不是计算后的箱号）
             DateTime savedWeighDate = WeighDate;
             string savedRemarks = Remarks;
             
@@ -449,7 +527,8 @@ namespace WeighingSystem.ViewModels
             BoxNumber = savedBoxNumber;
             TotalBoxes = savedTotalBoxes;
             Quantity = savedQuantity;
-            CaseNo = savedCaseNo;
+            _baseCaseNo = savedBaseCaseNo; // 恢复基础箱号（箱号会自动重新计算）
+            OnPropertyChanged(nameof(CaseNo));
             WeighDate = savedWeighDate;
             Remarks = savedRemarks;
 
@@ -676,8 +755,12 @@ namespace WeighingSystem.ViewModels
                 };
                 timer.Start();
                 
-                // 打印成功后清空当前重量
+                // 打印成功后清空当前重量，并自动增加第几箱计数器
                 LargeCurrentWeight = 0;
+                _boxNumberCounter++;
+                BoxNumber = _boxNumberCounter.ToString();
+                // 箱号会自动根据基础箱号和当前第几箱重新计算
+                OnPropertyChanged(nameof(CaseNo));
             }
             catch (Exception ex)
             {
@@ -766,6 +849,27 @@ namespace WeighingSystem.ViewModels
             foreach (var record in pageRecords)
             {
                 LargeScaleRecords.Add(record);
+            }
+        }
+        
+        // 增加第几箱
+        private void IncrementBoxNumber()
+        {
+            _boxNumberCounter++;
+            BoxNumber = _boxNumberCounter.ToString();
+            // 箱号会自动根据基础箱号和当前第几箱重新计算
+            OnPropertyChanged(nameof(CaseNo));
+        }
+        
+        // 减少第几箱（最小为1）
+        private void DecrementBoxNumber()
+        {
+            if (_boxNumberCounter > 1)
+            {
+                _boxNumberCounter--;
+                BoxNumber = _boxNumberCounter.ToString();
+                // 箱号会自动根据基础箱号和当前第几箱重新计算
+                OnPropertyChanged(nameof(CaseNo));
             }
         }
     }

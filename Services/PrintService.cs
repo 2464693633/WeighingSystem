@@ -44,15 +44,15 @@ namespace WeighingSystem.Services
     {
         private static readonly LabelColumnConfig _columnConfig = new LabelColumnConfig
         {
-            MarginTop = 16f,
-            MarginBottom = 6f,
-            MarginLeft = 2f,
-            MarginRight = 10f,
+            MarginTop = 15f,
+            MarginBottom = 5f,
+            MarginLeft = 15f,
+            MarginRight = -8f,
 #pragma warning disable CS0618
             Margin = 6f,
 #pragma warning restore CS0618
             
-            LineHeight = 43f,
+            LineHeight = 60f,
             TableWidthReduction = 430f,
             
             LabelColumnWidth = 210f,
@@ -65,8 +65,8 @@ namespace WeighingSystem.Services
             MinQrCellWidth = 170f,
             MinRightLabelWidth = 185f,
             
-            NormalFontSize = 3.5f,
-            SmallFontSize = 3.5f
+            NormalFontSize = 4f,
+            SmallFontSize = 4f
         };
         
         private LargeScaleRecord _record;
@@ -313,7 +313,7 @@ namespace WeighingSystem.Services
                 
                 PaperSize customSize = new PaperSize("Custom Label", 
                     (int)(100 * 100 / 25.4),
-                    (int)(60 * 100 / 25.4));
+                    (int)(80 * 100 / 25.4));
                 customSize.RawKind = (int)PaperKind.Custom;
                 
                 printDoc.DefaultPageSettings.PaperSize = customSize;
@@ -440,7 +440,7 @@ namespace WeighingSystem.Services
             Font normalFont = new Font(fontFamily, normalFontSize, System.Drawing.FontStyle.Bold, GraphicsUnit.Pixel);
             Font smallFont = new Font(fontFamily, smallFontSize, System.Drawing.FontStyle.Bold, GraphicsUnit.Pixel);
             Brush brush = Brushes.Black;
-            float borderWidth = Math.Max(2f, g.DpiX / 300f);
+            float borderWidth = Math.Max(3f, g.DpiX / 300f);
             Pen borderPen = new Pen(Color.Black, borderWidth);
 
             float pageWidth = 1181;

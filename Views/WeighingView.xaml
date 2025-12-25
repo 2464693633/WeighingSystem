@@ -15,7 +15,7 @@
             <RowDefinition Height="10"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        
+
         <!-- 顶部输入区域 -->
         <GroupBox Header="基本信息" Grid.Row="0" Padding="10" Margin="0,0,0,5">
             <Grid>
@@ -23,7 +23,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                
+
                 <!-- 打印机连接状态 -->
                 <StackPanel Grid.Row="0" Orientation="Vertical" Margin="0,0,0,10">
                     <StackPanel Orientation="Horizontal">
@@ -64,84 +64,101 @@
                         </TextBlock.Style>
                     </TextBlock>
                 </StackPanel>
-                
+
                 <Grid Grid.Row="1">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-                
-                <!-- 第一行 -->
-                <Grid Grid.Row="0" Margin="0,0,0,10">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    
-                    <Label Grid.Column="0" Content="客户名称:" VerticalAlignment="Center" Margin="5,0"/>
-                    <ComboBox Grid.Column="1" ItemsSource="{Binding Customers}" 
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 第一行 -->
+                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Column="0" Content="客户名称:" VerticalAlignment="Center" Margin="5,0"/>
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Customers}" 
                              SelectedItem="{Binding SelectedCustomer}" 
                              DisplayMemberPath="CustomerName" 
                              Margin="5,0" Height="28"/>
-                    
-                    <Label Grid.Column="2" Content="产品名称:" VerticalAlignment="Center" Margin="5,0"/>
-                    <ComboBox Grid.Column="3" ItemsSource="{Binding Products}" 
+
+                        <Label Grid.Column="2" Content="产品名称:" VerticalAlignment="Center" Margin="5,0"/>
+                        <ComboBox Grid.Column="3" ItemsSource="{Binding Products}" 
                              SelectedItem="{Binding SelectedProduct}" 
                              DisplayMemberPath="ProductName" 
                              Margin="5,0" Height="28"/>
-                    
-                    <Label Grid.Column="4" Content="订单号:" VerticalAlignment="Center" Margin="5,0"/>
-                    <TextBox Grid.Column="5" Text="{Binding OrderNumber}" Margin="5,0" Height="28"/>
-                    
-                    <Label Grid.Column="6" Content="责任人:" VerticalAlignment="Center" Margin="5,0"/>
-                    <TextBox Grid.Column="7" Text="{Binding PersonInCharge}" Margin="5,0" Height="28"/>
-                </Grid>
-                
-                <!-- 第二行 -->
-                <Grid Grid.Row="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    
-                    <Label Grid.Column="0" Content="第几箱:" VerticalAlignment="Center" Margin="5,0"/>
-                    <TextBox Grid.Column="1" Text="{Binding BoxNumber}" Margin="5,0" Height="28"/>
-                    
-                    <Label Grid.Column="2" Content="总箱数:" VerticalAlignment="Center" Margin="5,0"/>
-                    <TextBox Grid.Column="3" Text="{Binding TotalBoxes}" Margin="5,0" Height="28"/>
-                    
-                    <Label Grid.Column="4" Content="数量:" VerticalAlignment="Center" Margin="5,0"/>
-                    <TextBox Grid.Column="5" Text="{Binding Quantity}" Margin="5,0" Height="28"/>
-                    
-                    <Label Grid.Column="6" Content="箱号:" VerticalAlignment="Center" Margin="5,0"/>
-                    <TextBox Grid.Column="7" Text="{Binding CaseNo}" Margin="5,0" Height="28"/>
-                    
-                    <Label Grid.Column="8" Content="日期:" VerticalAlignment="Center" Margin="5,0"/>
-                    <DatePicker Grid.Column="9" SelectedDate="{Binding WeighDate}" Margin="5,0" Height="28"/>
-                    
-                    <Label Grid.Column="10" Content="备注:" VerticalAlignment="Center" Margin="5,0"/>
-                    <TextBox Grid.Column="11" Text="{Binding Remarks}" Margin="5,0" Height="28"/>
-                </Grid>
+
+                        <Label Grid.Column="4" Content="订单号:" VerticalAlignment="Center" Margin="5,0"/>
+                        <TextBox Grid.Column="5" Text="{Binding OrderNumber}" Margin="5,0" Height="28"/>
+
+                        <Label Grid.Column="6" Content="责任人:" VerticalAlignment="Center" Margin="5,0"/>
+                        <TextBox Grid.Column="7" Text="{Binding PersonInCharge}" Margin="5,0" Height="28"/>
+                    </Grid>
+
+                    <!-- 第二行 -->
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="0.667"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="50*"/>
+                            <ColumnDefinition Width="50*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="60*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="60*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="60*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="70*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="60*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Column="1" Content="第几箱:" VerticalAlignment="Center" Margin="4,0,5,0"/>
+                        <Grid Grid.Column="2"  Margin="5,0,74,0" Grid.ColumnSpan="3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="◄" Command="{Binding DecrementBoxNumberCommand}" 
+                                Width="30" Height="28" FontSize="12" FontWeight="Bold" 
+                                ToolTip="减少1" VerticalAlignment="Center"/>
+                            <TextBox Grid.Column="1" Text="{Binding BoxNumber}" Height="28" Width="45"
+                                 VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                            <Button Grid.Column="2" Content="►" Command="{Binding IncrementBoxNumberCommand}" 
+                                Width="30" Height="28" FontSize="12" FontWeight="Bold" 
+                                ToolTip="增加1" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <Label Grid.Column="4" Content="总箱数:" VerticalAlignment="Center" Margin="33,0,5,0"/>
+                        <TextBox Grid.Column="5" Text="{Binding TotalBoxes}" Margin="5,5,5,5" Height="28"/>
+
+                        <Label Grid.Column="6" Content="数量:" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                        <TextBox Grid.Column="7" Text="{Binding Quantity}" Margin="5,5,5,5" Height="28"/>
+
+                        <Label Grid.Column="8" Content="箱号:" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                        <TextBox Grid.Column="9" Text="{Binding CaseNo}" Margin="5,5,5,5" Height="28" 
+                             ToolTip="箱号 = 基础箱号 + 当前第几箱（四位数格式）。例如：基础箱号0，第1箱=0001；基础箱号300，第10箱=0310"/>
+
+                        <Label Grid.Column="10" Content="日期:" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                        <DatePicker Grid.Column="11" SelectedDate="{Binding WeighDate}" Margin="5,5,5,5" Height="28"/>
+
+                        <Label Grid.Column="12" Content="备注:" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                        <TextBox Grid.Column="13" Text="{Binding Remarks}" Margin="5,5,5,5" Height="28"/>
+                    </Grid>
                 </Grid>
             </Grid>
         </GroupBox>
-        
+
         <!-- 左右称重区域 -->
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
@@ -149,7 +166,7 @@
                 <ColumnDefinition Width="10"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            
+
             <!-- 左侧：小称称重 -->
             <GroupBox Header="小称称重" Grid.Column="0" Padding="10">
                 <Grid>
@@ -160,7 +177,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    
+
                     <!-- 连接状态显示 -->
                     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
                         <Label Content="连接状态:" Width="80" VerticalAlignment="Center"/>
@@ -177,7 +194,7 @@
                             </Label.Style>
                         </Label>
                     </StackPanel>
-                    
+
                     <!-- 当前重量显示 -->
                     <Border Grid.Row="1" BorderBrush="Black" BorderThickness="2" Margin="0,0,0,10" Padding="10">
                         <StackPanel>
@@ -185,7 +202,7 @@
                             <Label Content="{Binding SmallCurrentWeight, StringFormat={}{0:F2} g}" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Border>
-                    
+
                     <!-- 记录表格 -->
                     <DataGrid Grid.Row="2" ItemsSource="{Binding SmallScaleRecords}" 
                              SelectedItem="{Binding SelectedSmallRecord}" 
@@ -213,16 +230,16 @@
                         <Button Content="下一页" Command="{Binding SmallNextPageCommand}" Margin="0,0,6,0" MinWidth="64" Height="28"/>
                         <Button Content="末页" Command="{Binding SmallLastPageCommand}" MinWidth="54" Height="28"/>
                     </StackPanel>
-                    
+
                     <!-- 删除按钮 -->
                     <Button Grid.Row="4" Content="删除" Command="{Binding SmallDeleteCommand}" 
                            Width="100" Height="32" HorizontalAlignment="Right"/>
                 </Grid>
             </GroupBox>
-            
+
             <!-- 分隔线 -->
             <Rectangle Grid.Column="1" Fill="Gray" Width="2"/>
-            
+
             <!-- 右侧：大称称重 -->
             <GroupBox Header="大称称重" Grid.Column="2" Padding="10">
                 <Grid>
@@ -233,8 +250,9 @@
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+
                     </Grid.RowDefinitions>
-                    
+
                     <!-- 连接状态显示 -->
                     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
                         <Label Content="连接状态:" Width="80" VerticalAlignment="Center"/>
@@ -251,7 +269,7 @@
                             </Label.Style>
                         </Label>
                     </StackPanel>
-                    
+
                     <!-- 当前总重量显示 -->
                     <Border Grid.Row="1" BorderBrush="Black" BorderThickness="2" Margin="0,0,0,10" Padding="10">
                         <StackPanel>
@@ -259,9 +277,9 @@
                             <Label Content="{Binding LargeCurrentWeight, StringFormat={}{0:F3} Kg}" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Border>
-                    
-                  
-                    
+
+
+
                     <!-- 记录表格 -->
                     <DataGrid Grid.Row="3" ItemsSource="{Binding LargeScaleRecords}" 
                              SelectedItem="{Binding SelectedLargeRecord}" 
@@ -289,12 +307,22 @@
                         <Button Content="下一页" Command="{Binding LargeNextPageCommand}" Margin="0,0,6,0" MinWidth="64" Height="28"/>
                         <Button Content="末页" Command="{Binding LargeLastPageCommand}" MinWidth="54" Height="28"/>
                     </StackPanel>
-                    
+
                     <!-- 删除按钮 -->
-                    <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
-                        <Button Content="确认打印" Command="{Binding LargeConfirmWeightCommand}" Width="100" Height="32"/>
-                        <Button Content="删除" Command="{Binding LargeDeleteCommand}" Width="100" Height="32"/>
+                    <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <Button Content="确认打印" Command="{Binding LargeConfirmWeightCommand}" Width="321" Height="82" FontSize="40" Background="#90EE90" RenderTransformOrigin="0.5,0.5">
+                            <Button.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform/>
+                                    <SkewTransform AngleY="0"/>
+                                    <RotateTransform/>
+                                    <TranslateTransform Y="0"/>
+                                </TransformGroup>
+                            </Button.RenderTransform>
+                        </Button>
+                        <Button Content="删除" Command="{Binding LargeDeleteCommand}" Width="70" Height="28"/>
                     </StackPanel>
+
                 </Grid>
             </GroupBox>
         </Grid>
