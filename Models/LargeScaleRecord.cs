@@ -1,9 +1,12 @@
 using System;
+using System.ComponentModel;
 
 namespace WeighingSystem.Models
 {
-    public class LargeScaleRecord
+    public class LargeScaleRecord : INotifyPropertyChanged
     {
+        private bool _isSelected;
+
         public int Id { get; set; }
         public int ProductId { get; set; }
         public string ProductName { get; set; }
@@ -25,6 +28,26 @@ namespace WeighingSystem.Models
         public string Remarks { get; set; } // 备注
         public DateTime? LabelDate { get; set; } // 标签日期（界面选择的日期）
         public string PersonInCharge { get; set; } // 负责人
+        
+        public bool IsSelected
+        {
+            get => _isSelected;
+            set
+            {
+                if (_isSelected != value)
+                {
+                    _isSelected = value;
+                    OnPropertyChanged(nameof(IsSelected));
+                }
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
     }
 }
 

@@ -29,6 +29,8 @@ namespace WeighingSystem.ViewModels
         private string _totalBoxes; // 总箱数
         private int _quantity; // 数量
         private int _baseCaseNo = 0; // 基础箱号（用户输入的原始值）
+        private double _boxWeightMin = 0; // 纸箱重量范围最小值（单位：Kg）
+        private double _boxWeightMax = 0; // 纸箱重量范围最大值（单位：Kg）
         private DateTime _weighDate = DateTime.Now;
         private string _remarks;
         private string _orderNumber; // 订单号
@@ -201,6 +203,33 @@ namespace WeighingSystem.ViewModels
             set => SetProperty(ref _personInCharge, value);
         }
 
+        // 纸箱重量范围属性
+        public double BoxWeightMin
+        {
+            get => _boxWeightMin;
+            set
+            {
+                if (SetProperty(ref _boxWeightMin, value))
+                {
+                    // 保存到设置中
+                    _settingsRepository?.SetBoxWeightMin(value);
+                }
+            }
+        }
+
+        public double BoxWeightMax
+        {
+            get => _boxWeightMax;
+            set
+            {
+                if (SetProperty(ref _boxWeightMax, value))
+                {
+                    // 保存到设置中
+                    _settingsRepository?.SetBoxWeightMax(value);
+                }
+            }
+        }
+
         // 小称属性
 
         public double SmallCurrentWeight
@@ -371,6 +400,9 @@ namespace WeighingSystem.ViewModels
             WeighDate = DateTime.Now;
             BoxNumber = "1"; // 初始化第几箱为1
             _baseCaseNo = 0; // 初始化基础箱号为0（箱号会自动计算为0001）
+            
+            // 从设置中加载纸箱重量范围
+            LoadBoxWeightSettings();
 
             SmallDeleteCommand = new RelayCommand(SmallDelete);
             SmallFirstPageCommand = new RelayCommand(() => SmallCurrentPage = 1);
@@ -403,6 +435,20 @@ namespace WeighingSystem.ViewModels
             timer.Interval = TimeSpan.FromSeconds(5);
             timer.Tick += (s, e) => CheckPrinterStatus();
             timer.Start();
+        }
+        
+        private void LoadBoxWeightSettings()
+        {
+            try
+            {
+                BoxWeightMin = _settingsRepository.GetBoxWeightMin();
+                BoxWeightMax = _settingsRepository.GetBoxWeightMax();
+            }
+            catch
+            {
+                BoxWeightMin = 0;
+                BoxWeightMax = 0;
+            }
         }
         
         private void LoadPrinterSettings()
@@ -682,12 +728,16 @@ namespace WeighingSystem.ViewModels
                 return;
             }
 
-            // 计算总重量的范围：产品重量范围 * 数量
+            // 计算总重量的范围：产品重量范围 * 数量 + 纸箱重量范围
             // 产品重量范围单位是克(g)，大称数据单位是Kg，需要转换
             double minWeightKg = minWeight / 1000.0;
             double maxWeightKg = maxWeight / 1000.0;
-            double minTotalWeight = minWeightKg * Quantity;
-            double maxTotalWeight = maxWeightKg * Quantity;
+            double minProductWeight = minWeightKg * Quantity;
+            double maxProductWeight = maxWeightKg * Quantity;
+            
+            // 加上纸箱重量范围
+            double minTotalWeight = minProductWeight + BoxWeightMin;
+            double maxTotalWeight = maxProductWeight + BoxWeightMax;
 
             // 判断总重量是否在范围内
             bool isQualified = LargeCurrentWeight >= minTotalWeight && LargeCurrentWeight <= maxTotalWeight;

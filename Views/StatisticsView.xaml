@@ -66,7 +66,6 @@
                                       ItemsSource="{Binding SmallScaleRecords}"
                                       AutoGenerateColumns="False"
                                       CanUserAddRows="False"
-                                      IsReadOnly="True"
                                       HeadersVisibility="Column"
                                       GridLinesVisibility="None"
                                       RowHeaderWidth="0"
@@ -74,11 +73,18 @@
                                       Background="Transparent"
                                       AlternationCount="2">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="时间" Binding="{Binding WeighTime, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="170"/>
-                                    <DataGridTextColumn Header="产品" Binding="{Binding ProductName}" Width="*"/>
-                                    <DataGridTextColumn Header="重量(g)" Binding="{Binding Weight, StringFormat=F2}" Width="100"/>
+                                    <DataGridTemplateColumn Header="" Width="40">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="时间" Binding="{Binding WeighTime, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="170" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="产品" Binding="{Binding ProductName}" Width="*" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="重量(g)" Binding="{Binding Weight, StringFormat=F2}" Width="100" IsReadOnly="True"/>
 
-                                    <DataGridTemplateColumn Header="判定" Width="90">
+                                    <DataGridTemplateColumn Header="判定" Width="90" IsReadOnly="True">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -103,16 +109,21 @@
                             </DataGrid>
 
                             <!-- 分页条（小称） -->
-                            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
-                                <TextBlock Text="{Binding TableTotalCount, StringFormat=共 {0} 条}" VerticalAlignment="Center" Foreground="Gray" Margin="0,0,12,0"/>
-                                <Button Content="首页" Command="{Binding TableFirstPageCommand}" Margin="0,0,6,0" MinWidth="54" Height="28"/>
-                                <Button Content="上一页" Command="{Binding TablePrevPageCommand}" Margin="0,0,6,0" MinWidth="64" Height="28"/>
-                                <TextBlock Text="{Binding TableCurrentPage}" VerticalAlignment="Center" FontWeight="SemiBold"/>
-                                <TextBlock Text="/" VerticalAlignment="Center" Margin="4,0"/>
-                                <TextBlock Text="{Binding TableTotalPages}" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0"/>
-                                <Button Content="下一页" Command="{Binding TableNextPageCommand}" Margin="0,0,6,0" MinWidth="64" Height="28"/>
-                                <Button Content="末页" Command="{Binding TableLastPageCommand}" MinWidth="54" Height="28"/>
-                            </StackPanel>
+                            <DockPanel Grid.Row="1" Margin="0,8,0,0" LastChildFill="False">
+                                <Button Content="批量删除" Command="{Binding BatchDeleteSmallScaleCommand}" 
+                                        MinWidth="96" Height="28" DockPanel.Dock="Left"
+                                        Background="#FF6B6B" Foreground="White" FontWeight="SemiBold"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                                    <TextBlock Text="{Binding TableTotalCount, StringFormat=共 {0} 条}" VerticalAlignment="Center" Foreground="Gray" Margin="0,0,12,0"/>
+                                    <Button Content="首页" Command="{Binding TableFirstPageCommand}" Margin="0,0,6,0" MinWidth="54" Height="28"/>
+                                    <Button Content="上一页" Command="{Binding TablePrevPageCommand}" Margin="0,0,6,0" MinWidth="64" Height="28"/>
+                                    <TextBlock Text="{Binding TableCurrentPage}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                    <TextBlock Text="/" VerticalAlignment="Center" Margin="4,0"/>
+                                    <TextBlock Text="{Binding TableTotalPages}" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0"/>
+                                    <Button Content="下一页" Command="{Binding TableNextPageCommand}" Margin="0,0,6,0" MinWidth="64" Height="28"/>
+                                    <Button Content="末页" Command="{Binding TableLastPageCommand}" MinWidth="54" Height="28"/>
+                                </StackPanel>
+                            </DockPanel>
                         </Grid>
                     </TabItem>
 
@@ -129,7 +140,6 @@
                                       SelectedItem="{Binding SelectedLargeScaleRecord}"
                                       AutoGenerateColumns="False"
                                       CanUserAddRows="False"
-                                      IsReadOnly="True"
                                       HeadersVisibility="Column"
                                       GridLinesVisibility="None"
                                       RowHeaderWidth="0"
@@ -137,13 +147,20 @@
                                       Background="Transparent"
                                       AlternationCount="2">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="时间" Binding="{Binding WeighTime, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="170"/>
-                                    <DataGridTextColumn Header="产品" Binding="{Binding ProductName}" Width="*"/>
-                                    <DataGridTextColumn Header="总重量(kg)" Binding="{Binding TotalWeight, StringFormat=F2}" Width="110"/>
-                                    <DataGridTextColumn Header="数量" Binding="{Binding Quantity}" Width="70"/>
-                                    <DataGridTextColumn Header="箱号" Binding="{Binding CaseNo}" Width="100"/>
+                                    <DataGridTemplateColumn Header="" Width="40">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="时间" Binding="{Binding WeighTime, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="170" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="产品" Binding="{Binding ProductName}" Width="*" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="总重量(kg)" Binding="{Binding TotalWeight, StringFormat=F2}" Width="110" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="数量" Binding="{Binding Quantity}" Width="70" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="箱号" Binding="{Binding CaseNo}" Width="100" IsReadOnly="True"/>
 
-                                    <DataGridTemplateColumn Header="判定" Width="90">
+                                    <DataGridTemplateColumn Header="判定" Width="90" IsReadOnly="True">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -169,11 +186,20 @@
 
                             <!-- 分页条（大称） -->
                             <DockPanel Grid.Row="1" Margin="0,8,0,0" LastChildFill="False">
-                                <Button Content="打印预览"
-                                        Command="{Binding LargePrintPreviewCommand}"
-                                        MinWidth="96"
-                                        Height="28"
-                                        DockPanel.Dock="Left"/>
+                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                    <Button Content="打印预览"
+                                            Command="{Binding LargePrintPreviewCommand}"
+                                            MinWidth="96"
+                                            Height="28"
+                                            Margin="0,0,8,0"/>
+                                    <Button Content="批量删除"
+                                            Command="{Binding BatchDeleteLargeScaleCommand}"
+                                            MinWidth="96"
+                                            Height="28"
+                                            Background="#FF6B6B"
+                                            Foreground="White"
+                                            FontWeight="SemiBold"/>
+                                </StackPanel>
 
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
                                     <TextBlock Text="{Binding LargeTableTotalCount, StringFormat=共 {0} 条}" VerticalAlignment="Center" Foreground="Gray" Margin="0,0,12,0"/>

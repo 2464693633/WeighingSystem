@@ -131,6 +131,27 @@ namespace WeighingSystem.Repositories
             SetSetting("PrinterName", printerName ?? "");
         }
 
+        // 纸箱重量范围设置相关方法
+        public double GetBoxWeightMin()
+        {
+            return GetSetting("BoxWeightMin", 0.0);
+        }
+
+        public void SetBoxWeightMin(double value)
+        {
+            SetSetting("BoxWeightMin", value.ToString());
+        }
+
+        public double GetBoxWeightMax()
+        {
+            return GetSetting("BoxWeightMax", 0.0);
+        }
+
+        public void SetBoxWeightMax(double value)
+        {
+            SetSetting("BoxWeightMax", value.ToString());
+        }
+
         private string GetSettingString(string key, string defaultValue)
         {
             using (var connection = new SQLiteConnection(DatabaseContext.ConnectionString))

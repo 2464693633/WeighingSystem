@@ -69,6 +69,7 @@ namespace WeighingSystem.ViewModels
             set => SetProperty(ref _selectedLargeScaleRecord, value);
         }
 
+
         public SeriesCollection SeriesCollection { get; set; }
         public Func<ChartPoint, string> PieLabelPoint { get; }
 
@@ -175,6 +176,10 @@ namespace WeighingSystem.ViewModels
         public ICommand LargePrintPreviewCommand { get; }
 
         public ICommand QueryCommand { get; }
+        
+        // 批量删除命令
+        public ICommand BatchDeleteSmallScaleCommand { get; }
+        public ICommand BatchDeleteLargeScaleCommand { get; }
 
         public StatisticsViewModel()
         {
@@ -208,6 +213,9 @@ namespace WeighingSystem.ViewModels
             LargeTableLastPageCommand = new RelayCommand(() => LargeTableCurrentPage = LargeTableTotalPages);
 
             LargePrintPreviewCommand = new RelayCommand(OpenLargePrintPreview);
+            
+            BatchDeleteSmallScaleCommand = new RelayCommand(BatchDeleteSmallScale);
+            BatchDeleteLargeScaleCommand = new RelayCommand(BatchDeleteLargeScale);
 
             PieLabelPoint = point => $"{point.SeriesView.Title}: {point.Y:N0} ({point.Participation:P0})";
 
@@ -297,6 +305,7 @@ namespace WeighingSystem.ViewModels
             SmallScaleRecords.Clear();
             foreach (var r in pageRecords)
             {
+                r.IsSelected = false; // 重置选中状态
                 SmallScaleRecords.Add(r);
             }
 
@@ -316,6 +325,7 @@ namespace WeighingSystem.ViewModels
             LargeScaleRecords.Clear();
             foreach (var r in largePageRecords)
             {
+                r.IsSelected = false; // 重置选中状态
                 LargeScaleRecords.Add(r);
             }
 
@@ -336,6 +346,102 @@ namespace WeighingSystem.ViewModels
                 LabelPoint = PieLabelPoint,
                 Fill = System.Windows.Media.Brushes.IndianRed
             });
+        }
+
+        // 批量删除小称记录
+        private void BatchDeleteSmallScale()
+        {
+            // 从SmallScaleRecords中收集所有选中的记录
+            var selectedRecords = SmallScaleRecords.Where(r => r.IsSelected).ToList();
+            
+            // 调试信息：检查是否有选中的记录
+            System.Diagnostics.Debug.WriteLine($"小称记录总数: {SmallScaleRecords.Count}, 选中数: {selectedRecords.Count}");
+            foreach (var record in SmallScaleRecords)
+            {
+                System.Diagnostics.Debug.WriteLine($"记录ID: {record.Id}, IsSelected: {record.IsSelected}");
+            }
+            
+            if (selectedRecords.Count == 0)
+            {
+                MessageBox.Show("请先选择要删除的记录！", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var result = MessageBox.Show(
+                $"确定要删除选中的 {selectedRecords.Count} 条小称记录吗？\n此操作不可恢复！",
+                "确认删除",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    int deletedCount = 0;
+                    foreach (var record in selectedRecords)
+                    {
+                        _smallScaleRepository.Delete(record.Id);
+                        deletedCount++;
+                    }
+
+                    MessageBox.Show($"成功删除 {deletedCount} 条记录！", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+                    
+                    // 重新查询以刷新数据
+                    Query();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"删除失败: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        // 批量删除大称记录
+        private void BatchDeleteLargeScale()
+        {
+            // 从LargeScaleRecords中收集所有选中的记录
+            var selectedRecords = LargeScaleRecords.Where(r => r.IsSelected).ToList();
+            
+            // 调试信息：检查是否有选中的记录
+            System.Diagnostics.Debug.WriteLine($"大称记录总数: {LargeScaleRecords.Count}, 选中数: {selectedRecords.Count}");
+            foreach (var record in LargeScaleRecords)
+            {
+                System.Diagnostics.Debug.WriteLine($"记录ID: {record.Id}, IsSelected: {record.IsSelected}");
+            }
+            
+            if (selectedRecords.Count == 0)
+            {
+                MessageBox.Show("请先选择要删除的记录！", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var result = MessageBox.Show(
+                $"确定要删除选中的 {selectedRecords.Count} 条大称记录吗？\n此操作不可恢复！",
+                "确认删除",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    int deletedCount = 0;
+                    foreach (var record in selectedRecords)
+                    {
+                        _largeScaleRepository.Delete(record.Id);
+                        deletedCount++;
+                    }
+
+                    MessageBox.Show($"成功删除 {deletedCount} 条记录！", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+                    
+                    // 重新查询以刷新数据
+                    Query();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"删除失败: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
     }
 }

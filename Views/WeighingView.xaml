@@ -26,7 +26,7 @@
 
                 <!-- 打印机连接状态 -->
                 <StackPanel Grid.Row="0" Orientation="Vertical" Margin="0,0,0,10">
-                    <StackPanel Orientation="Horizontal">
+                    <!--<StackPanel Orientation="Horizontal">
                         <Label Content="打印机状态:" Width="80" VerticalAlignment="Center"/>
                         <Label Content="{Binding PrinterConnected, Converter={StaticResource BoolToStatusConverter}}" Margin="10,0" VerticalAlignment="Center" FontSize="14">
                             <Label.Style>
@@ -41,7 +41,7 @@
                             </Label.Style>
                         </Label>
                         <Label Content="{Binding PrinterName, StringFormat='({0})'}" Margin="10,0" VerticalAlignment="Center" FontSize="12" Foreground="Gray"/>
-                    </StackPanel>
+                    </StackPanel>-->
                     <TextBlock Text="{Binding PrinterError}" Margin="90,5,0,0" FontSize="11" Foreground="Red" TextWrapping="Wrap" Visibility="{Binding PrinterError, Converter={StaticResource NullToVisibilityConverter}}"/>
                     <!-- 打印状态提示（自动消失） -->
                     <TextBlock Text="{Binding PrintStatusMessage}" Margin="90,5,0,0" FontSize="12" FontWeight="SemiBold">
@@ -65,8 +65,9 @@
                     </TextBlock>
                 </StackPanel>
 
-                <Grid Grid.Row="1">
+                    <Grid Grid.Row="1">
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
@@ -155,6 +156,30 @@
                         <Label Grid.Column="12" Content="备注:" VerticalAlignment="Center" Margin="5,0,5,0"/>
                         <TextBox Grid.Column="13" Text="{Binding Remarks}" Margin="5,5,5,5" Height="28"/>
                     </Grid>
+                    
+                    <!-- 第三行：纸箱重量范围设置 -->
+                    <Grid Grid.Row="2" Margin="0,5,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <Label Grid.Column="0" Content="纸箱重量范围:" VerticalAlignment="Center" Margin="5,0"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="5,0">
+                            <TextBox Text="{Binding BoxWeightMin, StringFormat={}{0:F3}}" Width="80" Height="28" 
+                                     VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                                     ToolTip="纸箱重量最小值（单位：Kg）"/>
+                            <Label Content=" ~ " VerticalAlignment="Center" Margin="5,0"/>
+                            <TextBox Text="{Binding BoxWeightMax, StringFormat={}{0:F3}}" Width="80" Height="28" 
+                                     VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                                     ToolTip="纸箱重量最大值（单位：Kg）"/>
+                            <Label Content=" Kg" VerticalAlignment="Center" Margin="5,0"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Grid.ColumnSpan="2" Text="（用于大称合格判断：总重量 = 产品重量×数量 + 纸箱重量）" 
+                                   VerticalAlignment="Center" Margin="10,0" FontSize="11" Foreground="Gray"/>
+                    </Grid>
                 </Grid>
             </Grid>
         </GroupBox>
@@ -179,7 +204,7 @@
                     </Grid.RowDefinitions>
 
                     <!-- 连接状态显示 -->
-                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                    <!--<StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
                         <Label Content="连接状态:" Width="80" VerticalAlignment="Center"/>
                         <Label Content="{Binding SmallConnected, Converter={StaticResource BoolToStatusConverter}}" Margin="10,0" VerticalAlignment="Center" FontSize="14">
                             <Label.Style>
@@ -193,7 +218,7 @@
                                 </Style>
                             </Label.Style>
                         </Label>
-                    </StackPanel>
+                    </StackPanel>-->
 
                     <!-- 当前重量显示 -->
                     <Border Grid.Row="1" BorderBrush="Black" BorderThickness="2" Margin="0,0,0,10" Padding="10">
@@ -254,7 +279,7 @@
                     </Grid.RowDefinitions>
 
                     <!-- 连接状态显示 -->
-                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                    <!--<StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
                         <Label Content="连接状态:" Width="80" VerticalAlignment="Center"/>
                         <Label Content="{Binding LargeConnected, Converter={StaticResource BoolToStatusConverter}}" Margin="10,0" VerticalAlignment="Center" FontSize="14">
                             <Label.Style>
@@ -268,7 +293,7 @@
                                 </Style>
                             </Label.Style>
                         </Label>
-                    </StackPanel>
+                    </StackPanel>-->
 
                     <!-- 当前总重量显示 -->
                     <Border Grid.Row="1" BorderBrush="Black" BorderThickness="2" Margin="0,0,0,10" Padding="10">
