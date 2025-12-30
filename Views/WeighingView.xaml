@@ -91,10 +91,10 @@
                              DisplayMemberPath="CustomerName" 
                              Margin="5,0" Height="28"/>
 
-                        <Label Grid.Column="2" Content="产品名称:" VerticalAlignment="Center" Margin="5,0"/>
+                        <Label Grid.Column="2" Content="产品编号:" VerticalAlignment="Center" Margin="5,0"/>
                         <ComboBox Grid.Column="3" ItemsSource="{Binding Products}" 
                              SelectedItem="{Binding SelectedProduct}" 
-                             DisplayMemberPath="ProductName" 
+                             DisplayMemberPath="ProductNumber" 
                              Margin="5,0" Height="28"/>
 
                         <Label Grid.Column="4" Content="订单号:" VerticalAlignment="Center" Margin="5,0"/>
@@ -118,9 +118,9 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="60*"/>
                             <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="70*"/>
+                            <ColumnDefinition Width="100*"/>
                             <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="60*"/>
+                            
                         </Grid.ColumnDefinitions>
 
                         <Label Grid.Column="1" Content="第几箱:" VerticalAlignment="Center" Margin="4,0,5,0"/>
@@ -150,35 +150,46 @@
                         <TextBox Grid.Column="9" Text="{Binding CaseNo}" Margin="5,5,5,5" Height="28" 
                              ToolTip="箱号 = 基础箱号 + 当前第几箱（四位数格式）。例如：基础箱号0，第1箱=0001；基础箱号300，第10箱=0310"/>
 
-                        <Label Grid.Column="10" Content="日期:" VerticalAlignment="Center" Margin="5,0,5,0"/>
-                        <DatePicker Grid.Column="11" SelectedDate="{Binding WeighDate}" Margin="5,5,5,5" Height="28"/>
+                        <Label Grid.Column="10" Content="日期:" VerticalAlignment="Center" Margin="15,0,13,0"/>
+                        
+                        <DatePicker Grid.Column="11" SelectedDate="{Binding WeighDate}" Margin="5,5,5,5" />
+                        
 
-                        <Label Grid.Column="12" Content="备注:" VerticalAlignment="Center" Margin="5,0,5,0"/>
-                        <TextBox Grid.Column="13" Text="{Binding Remarks}" Margin="5,5,5,5" Height="28"/>
+
                     </Grid>
                     
                     <!-- 第三行：纸箱重量范围设置 -->
                     <Grid Grid.Row="2" Margin="0,5,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            
                         </Grid.ColumnDefinitions>
                         
                         <Label Grid.Column="0" Content="纸箱重量范围:" VerticalAlignment="Center" Margin="5,0"/>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="5,0">
-                            <TextBox Text="{Binding BoxWeightMin, StringFormat={}{0:F3}}" Width="80" Height="28" 
+                            <TextBox Text="{Binding BoxWeightMin, StringFormat={}{0:F3}}" Width="70" Height="28" 
                                      VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
                                      ToolTip="纸箱重量最小值（单位：Kg）"/>
                             <Label Content=" ~ " VerticalAlignment="Center" Margin="5,0"/>
-                            <TextBox Text="{Binding BoxWeightMax, StringFormat={}{0:F3}}" Width="80" Height="28" 
+                            <TextBox Text="{Binding BoxWeightMax, StringFormat={}{0:F3}}" Width="70" Height="28" 
                                      VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
                                      ToolTip="纸箱重量最大值（单位：Kg）"/>
                             <Label Content=" Kg" VerticalAlignment="Center" Margin="5,0"/>
                         </StackPanel>
-                        <TextBlock Grid.Column="2" Grid.ColumnSpan="2" Text="（用于大称合格判断：总重量 = 产品重量×数量 + 纸箱重量）" 
+                        <TextBlock Grid.Column="2" Grid.ColumnSpan="2" Text="用于大称合格判断：总重量 = 产品重量×数量 + 纸箱重量" 
                                    VerticalAlignment="Center" Margin="10,0" FontSize="11" Foreground="Gray"/>
+
+                        <StackPanel Grid.Column="4" Orientation="Horizontal">
+                            <Label Grid.Column="12" Content="备注:" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                            <TextBox Grid.Column="13" Text="{Binding Remarks}" Margin="5,5,5,5" Width="130"/>
+                        </StackPanel>
+                        
+                        
                     </Grid>
                 </Grid>
             </Grid>
