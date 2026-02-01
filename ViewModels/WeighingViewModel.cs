@@ -639,8 +639,7 @@ namespace WeighingSystem.ViewModels
                 ProductName = SelectedProduct.ProductName,
                 Weight = weight,
                 IsQualified = isQualified,
-                WeighTime = DateTime.Now,
-                OriginalWeight = weight.ToString("F2")
+                WeighTime = DateTime.Now
             };
 
             try
@@ -741,6 +740,18 @@ namespace WeighingSystem.ViewModels
 
             // 判断总重量是否在范围内
             bool isQualified = LargeCurrentWeight >= minTotalWeight && LargeCurrentWeight <= maxTotalWeight;
+
+            // 如果不合格，弹出确认对话框
+            if (!isQualified)
+            {
+                var dialog = new Views.WeightWarningDialog(LargeCurrentWeight, minTotalWeight, maxTotalWeight);
+                dialog.ShowDialog();
+                
+                if (dialog.DialogResult != true)
+                {
+                    return; // 用户选择不打印，直接返回
+                }
+            }
 
             // 创建记录对象
             var record = new LargeScaleRecord

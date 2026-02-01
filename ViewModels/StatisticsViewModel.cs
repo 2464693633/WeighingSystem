@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -9,6 +10,7 @@ using LiveCharts;
 using LiveCharts.Wpf;
 using WeighingSystem.Models;
 using WeighingSystem.Repositories;
+using WeighingSystem.Services;
 using WeighingSystem.Views;
 
 namespace WeighingSystem.ViewModels
@@ -19,6 +21,7 @@ namespace WeighingSystem.ViewModels
         private readonly LargeScaleRepository _largeScaleRepository;
         private readonly ProductRepository _productRepository;
         private readonly CustomerRepository _customerRepository;
+        private readonly ExcelExportService _excelExportService;
 
         private DateTime _startDate = DateTime.Now.AddDays(-7);
         private DateTime _endDate = DateTime.Now;
@@ -180,6 +183,14 @@ namespace WeighingSystem.ViewModels
         // 批量删除命令
         public ICommand BatchDeleteSmallScaleCommand { get; }
         public ICommand BatchDeleteLargeScaleCommand { get; }
+        
+        // 全选命令
+        public ICommand SelectAllSmallScaleCommand { get; }
+        public ICommand SelectAllLargeScaleCommand { get; }
+        
+        // 导出Excel命令
+        public ICommand ExportSmallScaleToExcelCommand { get; }
+        public ICommand ExportLargeScaleToExcelCommand { get; }
 
         public StatisticsViewModel()
         {
@@ -187,6 +198,7 @@ namespace WeighingSystem.ViewModels
             _largeScaleRepository = new LargeScaleRepository();
             _productRepository = new ProductRepository();
             _customerRepository = new CustomerRepository();
+            _excelExportService = new ExcelExportService();
 
             ProductNames = new ObservableCollection<string>();
             SmallScaleRecords = new ObservableCollection<SmallScaleRecord>();
@@ -216,6 +228,12 @@ namespace WeighingSystem.ViewModels
             
             BatchDeleteSmallScaleCommand = new RelayCommand(BatchDeleteSmallScale);
             BatchDeleteLargeScaleCommand = new RelayCommand(BatchDeleteLargeScale);
+            
+            SelectAllSmallScaleCommand = new RelayCommand(SelectAllSmallScale);
+            SelectAllLargeScaleCommand = new RelayCommand(SelectAllLargeScale);
+            
+            ExportSmallScaleToExcelCommand = new RelayCommand(ExportSmallScaleToExcel);
+            ExportLargeScaleToExcelCommand = new RelayCommand(ExportLargeScaleToExcel);
 
             PieLabelPoint = point => $"{point.SeriesView.Title}: {point.Y:N0} ({point.Participation:P0})";
 
@@ -346,6 +364,104 @@ namespace WeighingSystem.ViewModels
                 LabelPoint = PieLabelPoint,
                 Fill = System.Windows.Media.Brushes.IndianRed
             });
+        }
+
+        // 全选小称记录
+        private void SelectAllSmallScale()
+        {
+            bool hasUnselected = SmallScaleRecords.Any(r => !r.IsSelected);
+            
+            // 如果有未选中的记录，则全选；如果全部已选中，则取消全选
+            foreach (var record in SmallScaleRecords)
+            {
+                record.IsSelected = hasUnselected;
+            }
+        }
+
+        // 全选大称记录
+        private void SelectAllLargeScale()
+        {
+            bool hasUnselected = LargeScaleRecords.Any(r => !r.IsSelected);
+            
+            // 如果有未选中的记录，则全选；如果全部已选中，则取消全选
+            foreach (var record in LargeScaleRecords)
+            {
+                record.IsSelected = hasUnselected;
+            }
+        }
+
+        // 导出小称记录到Excel
+        private void ExportSmallScaleToExcel()
+        {
+            try
+            {
+                // 获取当前筛选条件下的所有记录（不分页）
+                string productFilter = string.IsNullOrWhiteSpace(SelectedProductName) || SelectedProductName == "全部"
+                    ? null
+                    : SelectedProductName;
+                
+                var allRecords = _smallScaleRepository.GetRecords(StartDate, EndDate, productFilter, null);
+                
+                if (allRecords.Count == 0)
+                {
+                    MessageBox.Show("没有符合条件的记录可以导出！", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                
+                string filePath = _excelExportService.ExportSmallScaleRecords(allRecords, StartDate, EndDate, SelectedProductName);
+                
+                var result = MessageBox.Show(
+                    $"导出成功！\n文件已保存到桌面：\n{Path.GetFileName(filePath)}\n\n是否打开文件？",
+                    "导出成功",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Information);
+                
+                if (result == MessageBoxResult.Yes)
+                {
+                    System.Diagnostics.Process.Start(filePath);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"导出失败：{ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        // 导出大称记录到Excel
+        private void ExportLargeScaleToExcel()
+        {
+            try
+            {
+                // 获取当前筛选条件下的所有记录（不分页）
+                string productFilter = string.IsNullOrWhiteSpace(SelectedProductName) || SelectedProductName == "全部"
+                    ? null
+                    : SelectedProductName;
+                
+                var allRecords = _largeScaleRepository.GetRecords(StartDate, EndDate, productFilter, null);
+                
+                if (allRecords.Count == 0)
+                {
+                    MessageBox.Show("没有符合条件的记录可以导出！", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                
+                string filePath = _excelExportService.ExportLargeScaleRecords(allRecords, StartDate, EndDate, SelectedProductName);
+                
+                var result = MessageBox.Show(
+                    $"导出成功！\n文件已保存到桌面：\n{Path.GetFileName(filePath)}\n\n是否打开文件？",
+                    "导出成功",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Information);
+                
+                if (result == MessageBoxResult.Yes)
+                {
+                    System.Diagnostics.Process.Start(filePath);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"导出失败：{ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         // 批量删除小称记录

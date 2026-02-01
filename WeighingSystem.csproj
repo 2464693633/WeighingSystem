@@ -93,6 +93,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\WeightWarningDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App.xaml.cs">
@@ -118,6 +122,7 @@
     <Compile Include="Services\PrintService.cs" />
     <Compile Include="Services\SerialPortService.cs" />
     <Compile Include="Services\WeightParser.cs" />
+    <Compile Include="Services\ExcelExportService.cs" />
     <Compile Include="ViewModels\ProductViewModel.cs" />
     <Compile Include="ViewModels\StatisticsViewModel.cs" />
     <Compile Include="ViewModels\SystemSettingsViewModel.cs" />
@@ -143,6 +148,9 @@
     <Compile Include="Views\PrintPreviewWindow.xaml.cs">
       <DependentUpon>PrintPreviewWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\WeightWarningDialog.xaml.cs">
+      <DependentUpon>WeightWarningDialog.xaml</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm">
@@ -159,6 +167,9 @@
     </PackageReference>
     <PackageReference Include="ZXing.Net">
       <Version>0.16.9</Version>
+    </PackageReference>
+    <PackageReference Include="ClosedXML">
+      <Version>0.102.2</Version>
     </PackageReference>
   </ItemGroup>
   <ItemGroup>

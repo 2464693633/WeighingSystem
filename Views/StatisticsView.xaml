@@ -27,6 +27,8 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -42,6 +44,12 @@
                 <ComboBox Grid.Column="5" ItemsSource="{Binding ProductNames}" SelectedItem="{Binding SelectedProductName}" Margin="5"/>
                 
                 <Button Grid.Column="6" Content="查询" Command="{Binding QueryCommand}" Margin="5" Padding="14,6"/>
+                
+                <Button Grid.Column="7" Content="导出小称Excel" Command="{Binding ExportSmallScaleToExcelCommand}" 
+                        Margin="5" Padding="10,6" Background="#4CAF50" Foreground="White" FontWeight="SemiBold"/>
+                
+                <Button Grid.Column="8" Content="导出大称Excel" Command="{Binding ExportLargeScaleToExcelCommand}" 
+                        Margin="5" Padding="10,6" Background="#4CAF50" Foreground="White" FontWeight="SemiBold"/>
             </Grid>
         </GroupBox>
         
@@ -110,9 +118,14 @@
 
                             <!-- 分页条（小称） -->
                             <DockPanel Grid.Row="1" Margin="0,8,0,0" LastChildFill="False">
-                                <Button Content="批量删除" Command="{Binding BatchDeleteSmallScaleCommand}" 
-                                        MinWidth="96" Height="28" DockPanel.Dock="Left"
-                                        Background="#FF6B6B" Foreground="White" FontWeight="SemiBold"/>
+                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                    <Button Content="全选" Command="{Binding SelectAllSmallScaleCommand}" 
+                                            MinWidth="64" Height="28" Margin="0,0,8,0"
+                                            Background="#2196F3" Foreground="White" FontWeight="SemiBold"/>
+                                    <Button Content="删除" Command="{Binding BatchDeleteSmallScaleCommand}" 
+                                            MinWidth="66" Height="28"
+                                            Background="#FF6B6B" Foreground="White" FontWeight="SemiBold"/>
+                                </StackPanel>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
                                     <TextBlock Text="{Binding TableTotalCount, StringFormat=共 {0} 条}" VerticalAlignment="Center" Foreground="Gray" Margin="0,0,12,0"/>
                                     <Button Content="首页" Command="{Binding TableFirstPageCommand}" Margin="0,0,6,0" MinWidth="54" Height="28"/>
@@ -187,18 +200,26 @@
                             <!-- 分页条（大称） -->
                             <DockPanel Grid.Row="1" Margin="0,8,0,0" LastChildFill="False">
                                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-                                    <Button Content="打印预览"
-                                            Command="{Binding LargePrintPreviewCommand}"
-                                            MinWidth="96"
+                                    <Button Content="全选"
+                                            Command="{Binding SelectAllLargeScaleCommand}"
+                                            MinWidth="64"
                                             Height="28"
-                                            Margin="0,0,8,0"/>
-                                    <Button Content="批量删除"
+                                            Margin="0,0,8,0"
+                                            Background="#2196F3"
+                                            Foreground="White"
+                                            FontWeight="SemiBold"/>
+                                    <Button Content="删除"
                                             Command="{Binding BatchDeleteLargeScaleCommand}"
-                                            MinWidth="96"
+                                            MinWidth="66"
                                             Height="28"
                                             Background="#FF6B6B"
                                             Foreground="White"
-                                            FontWeight="SemiBold"/>
+                                            FontWeight="SemiBold"
+                                            Margin="0,0,8,0"/>
+                                    <Button Content="打印预览"
+                                            Command="{Binding LargePrintPreviewCommand}"
+                                            MinWidth="76"
+                                            Height="28"/>
                                 </StackPanel>
 
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
